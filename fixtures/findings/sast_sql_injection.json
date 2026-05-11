@@ -1,0 +1,15 @@
+{
+  "finding_id": "semgrep-py-sql-injection-001",
+  "scanner": "semgrep",
+  "rule_id": "python.lang.security.audit.formatted-sql-query",
+  "finding_type": "sast",
+  "severity": "high",
+  "cwe": "CWE-89",
+  "title": "User input concatenated into SQL query",
+  "description": "User-controlled input is interpolated into an SQL string, enabling SQL injection. Use parameterized queries (cursor.execute(query, params)) instead.",
+  "file_path": "app/users.py",
+  "start_line": 14,
+  "end_line": 18,
+  "commit_sha": "HEAD",
+  "code_snippet": "    query = \"SELECT * FROM users WHERE name = '\" + name + \"'\"\n    cursor.execute(query)"
+}

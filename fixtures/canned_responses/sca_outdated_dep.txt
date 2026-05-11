@@ -1,0 +1,1 @@
+REASONING: requests 2.20.0 → 2.32.3 closes CVE-2024-35195. Public API is stable across this range — no caller changes required for typical `requests.get/post/Session` usage.

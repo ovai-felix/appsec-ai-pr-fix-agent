@@ -1,0 +1,21 @@
+{
+  "finding_id": "snyk-sca-001",
+  "scanner": "snyk",
+  "rule_id": "SNYK-PYTHON-REQUESTS-72435",
+  "finding_type": "sca",
+  "severity": "high",
+  "cwe": "CWE-444",
+  "title": "requests <2.32.0 vulnerable to CRLF / proxy issue (CVE-2024-35195)",
+  "description": "Bump requests from 2.20.0 to 2.32.3. No public breaking changes for typical use; HTTP API is stable across this range.",
+  "file_path": "requirements.txt",
+  "start_line": 1,
+  "end_line": 1,
+  "commit_sha": "HEAD",
+  "code_snippet": "requests==2.20.0",
+  "metadata": {
+    "package": "requests",
+    "current_version": "2.20.0",
+    "fixed_version": "2.32.3",
+    "ecosystem": "pip"
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "finding_id": "checkov-tf-s3-public-001",
+  "scanner": "checkov",
+  "rule_id": "CKV_AWS_20",
+  "finding_type": "iac",
+  "severity": "critical",
+  "cwe": "CWE-732",
+  "title": "S3 bucket allows public read ACL",
+  "description": "Resource aws_s3_bucket.uploads has acl = \"public-read\". Public buckets are an exfiltration vector. Set acl = \"private\" and require explicit IAM/bucket-policy grants.",
+  "file_path": "infra/main.tf",
+  "start_line": 1,
+  "end_line": 6,
+  "commit_sha": "HEAD",
+  "code_snippet": "resource \"aws_s3_bucket\" \"uploads\" {\n  bucket = \"acme-uploads\"\n  acl    = \"public-read\"\n}"
+}

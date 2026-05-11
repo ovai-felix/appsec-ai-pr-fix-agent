@@ -1,0 +1,15 @@
+REASONING: The SQL query concatenates user-controlled `name` into the statement, which is the textbook SQL-injection sink for CWE-89. The fix uses a parameterized query (`cursor.execute(query, (name,))`) so SQLite binds `name` as a value rather than parsing it as SQL.
+
+```diff
+--- a/app/users.py
++++ b/app/users.py
+@@ -13,6 +13,6 @@ def lookup_user(name: str):
+     """
+     conn = get_connection()
+     cursor = conn.cursor()
+-    query = "SELECT * FROM users WHERE name = '" + name + "'"
+-    cursor.execute(query)
++    query = "SELECT * FROM users WHERE name = ?"
++    cursor.execute(query, (name,))
+     return cursor.fetchall()
+```
