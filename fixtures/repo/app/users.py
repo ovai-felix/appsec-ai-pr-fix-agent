@@ -8,11 +8,11 @@ def get_connection():
 
 def lookup_user(name: str):
     """Look up a user by name.
-
+    Safe: name is passed as a bound parameter, not concatenated into the SQL string.
     Vulnerable: name is concatenated into the SQL string.
     """
     conn = get_connection()
     cursor = conn.cursor()
-    query = "SELECT * FROM users WHERE name = '" + name + "'"
-    cursor.execute(query)
+    query = "SELECT * FROM users WHERE name = ?"
+    cursor.execute(query, (name,))
     return cursor.fetchall()
